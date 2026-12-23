@@ -6,7 +6,7 @@
 ![Build](https://img.shields.io/badge/build-release-brightgreen)
 [![Download](https://img.shields.io/badge/download-latest%20release-brightgreen)](https://github.com/fifkohraje/AeroGuard/releases/latest)
 
-AeroGuard is a proprietary, lightweight antivirus and real-time protection solution for Windows. This repository contains the public project page, documentation, and legacy release files. The latest installable build is published in GitHub Releases.
+AeroGuard is a proprietary, lightweight antivirus and real-time protection solution for Windows. This repository contains the public project page, documentation, screenshots, and preserved legacy release files. The latest installable build is published in GitHub Releases.
 
 ## Latest Release (Main)
 
@@ -15,8 +15,24 @@ AeroGuard is a proprietary, lightweight antivirus and real-time protection solut
 - **Download:** https://github.com/fifkohraje/AeroGuard/releases/latest
 - **Direct asset (v2.1.0):** https://github.com/fifkohraje/AeroGuard/releases/download/v2.1.0/AeroGuard.Setup.exe
 - **SHA256 (`AeroGuard Setup.exe`):** `2C6CAB85A4A00E01F21C4C435160D5A2D980F8F1EC614C06B086FA906CECD7B1`
+- **Authenticode:** Not signed (verify SHA256 after download)
 
-## Screenshots
+## Setup (Installer)
+
+| Setup preview (v2.1.0 installer package) |
+|---|
+| ![AeroGuard Setup Preview](screenshots/setup/setup-preview.png) |
+
+> Note: The image above is a README preview graphic for the v2.1.0 setup package. The real installer is `AeroGuard Setup.exe` from the GitHub Release.
+
+### Installation (Recommended)
+
+1. Download the latest installer from [GitHub Releases](https://github.com/fifkohraje/AeroGuard/releases/latest).
+2. Verify the SHA256 checksum (optional but recommended).
+3. Run `AeroGuard Setup.exe`.
+4. Follow the installer steps.
+
+## App Screenshots (AeroGuard UI)
 
 | | |
 |---|---|
@@ -29,33 +45,56 @@ AeroGuard is a proprietary, lightweight antivirus and real-time protection solut
 | ![Settings](screenshots/07-settings.png) | |
 | **Settings** - monitoring and app settings | |
 
-## Core Features & Detection Layers
+## Engine Details
 
-AeroGuard uses a layered security model designed for Windows environments:
+AeroGuard is built around a layered detection approach (local-first scanning) with a clear UI for visibility and control.
 
-- **SHA-256 Signature Matching** - Fast hash identification with Bloom pre-filter support for known malware definitions (including local DB and MalwareBazaar signature support in supported builds).
-- **Advanced PE Diagnostics** - Inspection of Portable Executable (PE) headers, entry points, sections, and structural integrity.
-- **Heuristic Behavior Analysis** - Detection signals for injection APIs, credential dumping markers, ransomware indicators, and suspicious behavior patterns.
-- **Script & Shell Analysis** - Scoring/inspection for PowerShell, Batch, VBScript, JavaScript, and HTA content (including obfuscation/bypass indicators).
-- **Deep Code Inspection** - Entropy checks for packed/obfuscated binaries and Office macro/OLE-related indicators.
-- **Deep Coverage (Deep Scan mode)** - NTFS Alternate Data Streams (ADS) and archive inspection (e.g. ZIP/JAR/Office Open XML) within safe performance limits.
+### Detection / Engine Layers
 
-## Getting Started
+| Layer | What it does | Purpose |
+|---|---|---|
+| **Signature matching (SHA-256)** | Hash-based identification using known signatures (with Bloom pre-filter support). | Fast detection of known malware samples. |
+| **PE diagnostics** | Inspects Portable Executable structure (headers, sections, entry point, anomalies). | Detects suspicious/tampered binaries. |
+| **Heuristic behavior analysis** | Looks for risky API/behavior indicators (e.g. injection, credential dumping, ransomware-like patterns). | Catches unknown threats based on behavior signals. |
+| **Script/shell analysis** | Analyzes PowerShell/Batch/JS/VBS/HTA patterns and obfuscation/bypass indicators. | Detects malicious scripts and loaders. |
+| **Deep code inspection** | Entropy/packing signals and macro/OLE-related indicators. | Flags obfuscated or weaponized documents/binaries. |
+| **Deep scan coverage** | Scans NTFS ADS and archive contents (ZIP/JAR/OOXML) within safe limits. | Finds hidden payloads outside plain files. |
 
-### Prerequisites
+### Runtime / Product Components
 
-- **Operating System:** Windows 10 / Windows 11
-- **Permissions:** Administrator rights recommended for Deep Scan / full protection features
+- **Scan console:** Quick Scan, Folder Scan, Deep Scan (admin-capable scenarios)
+- **Real-time protection:** File monitoring and response workflow (feature-dependent by build/config)
+- **Quarantine vault:** Isolate suspicious files with restore/delete actions
+- **Activity feed/logs:** Visibility into engine decisions and events
+- **Plans/device management:** License/device synchronization features (cloud features depend on configuration)
 
-### Installation (Recommended)
+## Before / After (Legacy vs Main Release)
 
-1. Download the latest installer from [GitHub Releases](https://github.com/fifkohraje/AeroGuard/releases/latest).
-2. Run `AeroGuard Setup.exe`.
-3. Follow the installer steps.
+The table below compares the preserved legacy release (**v1.10.7-A**) with the current main release (**v2.1.0**).
 
-### Legacy Portable Version (v1.10.7-A)
+| Area | Before (v1.10.7-A, legacy) | After (v2.1.0, main) |
+|---|---|---|
+| Release type | Portable executable (`AeroGuard.exe`) | Windows installer (`AeroGuard Setup.exe`) |
+| Version | v1.10.7-A | v2.1.0 (2.1.0.0) |
+| Distribution | Single EXE asset | Setup installer asset on GitHub Releases |
+| Install flow | Manual run/copy | Guided setup installation |
+| Release verification | Basic release page | SHA256 published in README + release notes |
+| Repo structure | Main EXE in repo root | Legacy EXE preserved in `legacy/`, latest release linked from README |
+| Documentation | Basic README | Updated README + setup section + engine details + before/after comparison |
+| Legacy availability | Current at the time | Still preserved (release + `legacy/` file) |
 
-Older releases are kept available.
+### Engine-focused Before / After (visibility & packaging)
+
+| Engine/UX aspect | Before (legacy) | After (main) |
+|---|---|---|
+| User entry point | Run portable EXE | Install via setup, then launch app |
+| Release confidence | Version label only | Version + SHA256 checksum + scan/metadata verification notes |
+| Documentation depth | Basic feature list | Feature layers + engine details + screenshots + comparison |
+| Upgrade path | Replace EXE manually | Download latest setup from Releases |
+
+## Legacy Portable Version (v1.10.7-A)
+
+Older versions are intentionally kept available.
 
 - Legacy release page: https://github.com/fifkohraje/AeroGuard/releases/tag/v1.10.7-A
 - Legacy file in this repo: `legacy/AeroGuard-v1.10.7-A.exe`
@@ -74,8 +113,8 @@ Legacy launch example (v1.10.7-A):
 ## Repository Contents
 
 - `README.md` - project overview (this file)
-- `screenshots/` - UI screenshots
-- `legacy/` - kept older versions
+- `screenshots/` - app and setup images used in documentation
+- `legacy/` - preserved older versions
 - `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `LICENSE`
 
 ## Old Versions
