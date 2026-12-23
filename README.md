@@ -1,88 +1,110 @@
-﻿# AeroGuard Antivirus & Real-Time Protection (v2.1.0)
+# AeroGuard Antivirus & Real-Time Protection (v1.10.7-A)
 
-![Version](https://img.shields.io/badge/version-v2.1.0-blue)
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
+![Version](https://img.shields.io/badge/version-v1.10.7--A-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20|%2011-0078D6)
 ![License](https://img.shields.io/badge/license-Proprietary-red)
-![Build](https://img.shields.io/badge/build-release-brightgreen)
+![Build](https://img.shields.io/badge/build-passing-brightgreen)
+![Size](https://img.shields.io/badge/package-~14%20MB-blue)
 [![Download](https://img.shields.io/badge/download-latest%20release-brightgreen)](https://github.com/fifkohraje/AeroGuard/releases/latest)
 
-AeroGuard is a proprietary, lightweight antivirus and real-time protection solution for Windows. This repository contains the public project page, documentation, and legacy release files. The latest installable build is published in GitHub Releases.
+AeroGuard is a proprietary, lightweight, and layered antivirus solution specifically designed for Windows environments. It combines deep static file inspection, rule-based heuristics, and asynchronous real-time file monitoring to detect and isolate malicious code before it executes.
 
-## Latest Release (Main)
-
-- **Version:** v2.1.0
-- **Installer:** `AeroGuard Setup.exe` (AeroGuard Setup, AeroGuard Security)
-- **Download:** https://github.com/fifkohraje/AeroGuard/releases/latest
-- **Direct asset (v2.1.0):** https://github.com/fifkohraje/AeroGuard/releases/download/v2.1.0/AeroGuard.Setup.exe
-- **SHA256 (`AeroGuard Setup.exe`):** `2C6CAB85A4A00E01F21C4C435160D5A2D980F8F1EC614C06B086FA906CECD7B1`
+It features deep scanning of NTFS ADS streams and ZIP archives without extraction, a quarantine vault, tray background execution, and Cloudflare Workers plan management.
 
 ## Screenshots
 
 | | |
 |---|---|
 | ![Overview](screenshots/01-main-ui.png) | ![Scan](screenshots/02-scan.png) |
-| **Overview** - protection dashboard and status | **Scan console** - Quick Scan, Folder Scan and Deep Scan |
+| **Overview** — interactive ring gauge, protection stats & live feed | **Scan console** — Quick Scan, Folder Scan & administrative Deep Scan |
 | ![Vault](screenshots/03-vault.png) | ![Activity](screenshots/04-activity.png) |
-| **Quarantine vault** - isolated files with actions | **Activity log** - engine events |
+| **Quarantine vault** — isolated files with restore/delete actions | **Activity log** — chronological engine events |
 | ![Detection](screenshots/05-detection.png) | ![Plans](screenshots/06-plans.png) |
-| **Advanced detection** - layers and diagnostics | **Plans & device** - license/device view |
+| **Advanced detection** — layers, engine diagnostics & self-test | **Plans & device** — license tiers and device registration |
 | ![Settings](screenshots/07-settings.png) | |
-| **Settings** - monitoring and app settings | |
+| **Settings** — real-time monitoring, startup, monitored folders | |
+
+## Table of Contents
+
+- [Screenshots](#screenshots)
+- [Core Features & Detection Layers](#core-features--detection-layers)
+- [Graphical User Interface ("Aurora")](#graphical-user-interface-aurora)
+- [Getting Started](#getting-started)
+- [Prerequisites](#prerequisites)
+- [Installation & Launch](#installation--launch)
+- [Command-Line Arguments](#command-line-arguments)
+- [Technical Blueprint](#technical-blueprint)
+- [Security & Privacy](#security--privacy)
+- [License & Restrictions](#license--restrictions)
 
 ## Core Features & Detection Layers
 
-AeroGuard uses a layered security model designed for Windows environments:
+AeroGuard operates on a multi-layered security model to ensure high detection accuracy while maintaining a minimal system footprint:
 
-- **SHA-256 Signature Matching** - Fast hash identification with Bloom pre-filter support for known malware definitions (including local DB and MalwareBazaar signature support in supported builds).
-- **Advanced PE Diagnostics** - Inspection of Portable Executable (PE) headers, entry points, sections, and structural integrity.
-- **Heuristic Behavior Analysis** - Detection signals for injection APIs, credential dumping markers, ransomware indicators, and suspicious behavior patterns.
-- **Script & Shell Analysis** - Scoring/inspection for PowerShell, Batch, VBScript, JavaScript, and HTA content (including obfuscation/bypass indicators).
-- **Deep Code Inspection** - Entropy checks for packed/obfuscated binaries and Office macro/OLE-related indicators.
-- **Deep Coverage (Deep Scan mode)** - NTFS Alternate Data Streams (ADS) and archive inspection (e.g. ZIP/JAR/Office Open XML) within safe performance limits.
+- **SHA-256 Signature Matching** — Fast on-disk cryptographic hash identification utilizing a Bloom pre-filter to instantly block known malware definitions (supporting local databases and up to 250,000 MalwareBazaar critical signatures).
+- **Advanced PE Diagnostics** — Deep inspection of Portable Executable (PE) headers, entry points, sections, and structural integrity.
+- **Heuristic Behavior Analysis** — Identifies active injection APIs, credential dumping markers, ransomware indicators, and hidden window manipulations.
+- **Script & Shell Analysis** — Scans and scores PowerShell (`-EncodedCommand`, AmsiUtils, policy bypasses), Batch, VBScript, JavaScript, and HTA files.
+- **Deep Code Inspection** — Evaluates section entropy (to flag packed or encrypted obfuscated binaries) and scans for OLE/Office macro automations.
+- **Advanced Coverage (Deep Mode)** — Scans inside raw NTFS Alternate Data Streams (ADS) and evaluates contents inside compressed archives (`.zip`, `.jar`, Office Open XML) within strict performance and memory budgets.
+
+## Graphical User Interface ("Aurora")
+
+AeroGuard features a modern, fluid, hardware-accelerated user interface designed for immediate clarity and technical control:
+
+- **Interactive Ring Gauge** — Visually displays the protection engine's state, scan progression, and threat severity.
+- **Scan Console** — Easy navigation between Quick Scan (system targets, downloads, startup entries), Folder Scan, and administrative Deep Scan.
+- **Quarantine Vault** — Safely isolates flagged binaries with full technical breakdowns detailing why the file was marked, its risk score, and origin. Allows secure deletion or granular file restoration.
+- **Activity & Feed Logs** — Displays live event logs from the underlying security engine in chronological order.
 
 ## Getting Started
 
 ### Prerequisites
 
-- **Operating System:** Windows 10 / Windows 11
-- **Permissions:** Administrator rights recommended for Deep Scan / full protection features
+- **Operating System:** Windows 10 / Windows 11 (Architecture independent)
+- **Environment:** PowerShell 5.1+ with WinForms capabilities
 
-### Installation (Recommended)
+### Installation & Launch
 
-1. Download the latest installer from [GitHub Releases](https://github.com/fifkohraje/AeroGuard/releases/latest).
-2. Run `AeroGuard Setup.exe`.
-3. Follow the installer steps.
+1. Download the complete package or clone the repository.
+2. Run the master script file (`AeroGuard.bat`).
+3. (Optional) Run with administrative privileges to unlock the Deep Scan features and NTFS alternate stream inspection.
 
-### Legacy Portable Version (v1.10.7-A)
-
-Older releases are kept available.
-
-- Legacy release page: https://github.com/fifkohraje/AeroGuard/releases/tag/v1.10.7-A
-- Legacy file in this repo: `legacy/AeroGuard-v1.10.7-A.exe`
-
-Legacy launch example (v1.10.7-A):
+### Command-Line Arguments
 
 ```powershell
-.\legacy\AeroGuard-v1.10.7-A.exe
+# Launch AeroGuard minimized directly to the system tray
+AeroGuard.bat --background
+
+# Force launch directly into administrative Deep Scan mode
+AeroGuard.bat --deep-scan
+```
+
+## Technical Blueprint
+
+```
+┌────────────────────────────────┐
+│   AeroGuard.bat (Bootstrap)    │
+└───────────────┬────────────────┘
+                │ (Compiles/Loads)
+                ▼
+┌────────────────────────────────┐
+│   AeroGuardEngine.dll / C#     │
+└───────────────┬────────────────┘
+                │
+┌───────────────┼───────────────┐
+▼               ▼               ▼
+┌───────────────┐┌───────────────┐┌───────────────┐
+│   Signature   ││   Static PE   ││  Heuristic    │
+│   Matching    ││   Analysis    ││  Scanners    │
+│(Bloom/SHA-256)││(Entropy/APIs) ││(Macros/Shell) │
+└───────────────┘└───────────────┘└───────────────┘
 ```
 
 ## Security & Privacy
 
-- **Local scanning:** File scanning/analysis is designed to run locally on the device.
-- **Cloud connectivity (optional/features dependent):** Some plan/device/control features may communicate diagnostic/license metadata (for example installation ID, device name, app version, public IP reflection, last-seen time) for synchronization purposes.
-
-## Repository Contents
-
-- `README.md` - project overview (this file)
-- `screenshots/` - UI screenshots
-- `legacy/` - kept older versions
-- `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `LICENSE`
-
-## Old Versions
-
-Old versions are intentionally preserved:
-- GitHub Releases: https://github.com/fifkohraje/AeroGuard/releases
-- Repo legacy folder: `legacy/`
+- **100% Local Processing:** File paths, binary hashes, script contents, or document names never leave your local machine.
+- **Cloud Connectivity Transparency:** The optional cloud reporting features only transmit basic diagnostic data (installation ID, generic device name, app version, public IP reflection, and last-seen time) to the Control Panel for license/plan synchronization purposes.
 
 ## License & Restrictions
 

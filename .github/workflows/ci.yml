@@ -1,4 +1,4 @@
-﻿name: CI - Verify AeroGuard
+name: CI - Verify AeroGuard
 
 on:
   push:
@@ -13,42 +13,29 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Verify README exists
+      - name: Verify AeroGuard.exe exists
+        run: |
+          if (-not (Test-Path "./AeroGuard.exe")) {
+            echo "::error ::AeroGuard.exe not found!"
+            exit 1
+          }
+          Write-Host "AeroGuard.exe found OK"
+
+      - name: Verify README.md is present
         run: |
           if (-not (Test-Path "./README.md")) {
-            Write-Error "README.md not found!"
+            echo "::error ::README.md not found!"
             exit 1
           }
           Write-Host "README.md found OK"
 
-      - name: Verify LICENSE exists
+      - name: Validate LICENSE exists
         run: |
           if (-not (Test-Path "./LICENSE")) {
-            Write-Error "LICENSE not found!"
+            echo "::error ::LICENSE not found!"
             exit 1
           }
           Write-Host "LICENSE found OK"
-
-      - name: Verify legacy executable is preserved
-        run: |
-          if (-not (Test-Path "./legacy/AeroGuard-v1.10.7-A.exe")) {
-            Write-Error "legacy/AeroGuard-v1.10.7-A.exe not found!"
-            exit 1
-          }
-          Write-Host "Legacy executable found OK"
-
-      - name: Verify README points to latest release
-        run: |
-          $readme = Get-Content "./README.md" -Raw
-          if ($readme -notmatch "v2\.1\.0") {
-            Write-Error "README does not reference v2.1.0"
-            exit 1
-          }
-          if ($readme -notmatch "releases/latest") {
-            Write-Error "README does not reference latest release link"
-            exit 1
-          }
-          Write-Host "README release links look OK"
 
       - name: Print commit info
         run: |

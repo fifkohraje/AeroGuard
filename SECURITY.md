@@ -1,12 +1,11 @@
-﻿# Security Policy
+# Security Policy
 
 ## Supported Versions
 
-| Version | Supported |
-| ------- | --------- |
-| 2.1.0   | :white_check_mark: Yes |
-| 1.10.7-A (legacy) | :warning: Legacy (no active support) |
-| < 1.10.7 | :x: No |
+| Version | Supported          |
+| ------- | ------------------ |
+| 1.10.7-A | :white_check_mark: Yes |
+| < 1.10.7 | :x: No             |
 
 ## Reporting a Vulnerability
 
@@ -22,7 +21,7 @@ If you discover a security vulnerability, please **do not** open a public issue.
 
 ## Scope
 
-We consider vulnerabilities in the AeroGuard engine, UI, installer, and bundled scripts. We do not consider:
+We consider vulnerabilities in the AeroGuard engine, UI, and bundled scripts. We do not consider:
 - Third-party library vulnerabilities (report to the respective maintainers)
 - Issues in user-configured environments
 - Social engineering or phishing attempts
@@ -33,4 +32,4 @@ We follow a responsible disclosure process. You will be notified of progress and
 
 ## Contact
 
-For security issues only - please use the email address associated with the repository owner.
+For security issues only — please use the email address associated with the repository owner.

@@ -1,4 +1,4 @@
-﻿# Dependencies
+# Dependencies
 node_modules/
 *.vs
 *.suo
@@ -7,6 +7,7 @@ node_modules/
 # Build output
 dist/
 build/
+*.exe
 *.dll
 
 # IDE
@@ -26,7 +27,3 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
-
-# Local binaries (do not commit by default)
-*.exe
-!legacy/AeroGuard-v1.10.7-A.exe
