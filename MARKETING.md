@@ -1,135 +1,96 @@
-# AeroGuard — Marketing Kit
+﻿# Marketing / Social
 
-Ready-to-use marketing copy and assets for promoting AeroGuard.
+This file has ready-to-use copy for sharing AeroGuard. Replace placeholders with your links.
 
-## Assets
+## Links
 
-| Asset | Path |
-|-------|------|
-| Social preview banner (1280×640) | `screenshots/social-preview.png` |
-| Overview UI | `screenshots/01-main-ui.png` |
-| Scan console | `screenshots/02-scan.png` |
-| Quarantine vault | `screenshots/03-vault.png` |
-| Activity log | `screenshots/04-activity.png` |
-| Advanced detection | `screenshots/05-detection.png` |
-| Plans & device | `screenshots/06-plans.png` |
-| Settings | `screenshots/07-settings.png` |
+- **Download (latest release):** https://github.com/fifkohraje/AeroGuard/releases/latest
+- **Direct download (v2.1.0 setup):** https://github.com/fifkohraje/AeroGuard/releases/download/v2.1.0/AeroGuard.Setup.exe
+- **Legacy download (v1.10.7-A):** https://github.com/fifkohraje/AeroGuard/releases/tag/v1.10.7-A
+- **Repo:** https://github.com/fifkohraje/AeroGuard
+- **Screenshots:** https://github.com/fifkohraje/AeroGuard#screenshots
 
-## Taglines
+## One-liner
 
-- **"Layered protection. Zero bloat."**
-- **"AeroGuard — your silent shield for Windows."**
-- **"Antivirus that watches what malware watches."**
-- **"Real-time defense for the folders malware targets first."**
+AeroGuard is a lightweight, layered antivirus for Windows 10/11 - signatures, PE diagnostics, heuristics, and deep ADS/archive scanning, with a clean Aurora UI.
 
-## Short Description (1 sentence)
+## Short post (X / Twitter)
 
-> A lightweight layered antivirus for Windows with real-time folder protection, SHA-256 signature matching, deep PE/script heuristics, and a built-in quarantine vault.
+> AeroGuard v2.1.0 is out - a lightweight layered antivirus for Windows.
+> Signatures + PE diagnostics + heuristics + script analysis + ADS/archive deep scan.
+> Download: https://github.com/fifkohraje/AeroGuard/releases/latest
+> #Windows #CyberSecurity #Antivirus #InfoSec #Malware
 
-## Long Description
+## Medium post (Reddit / Discord / FB)
 
-> AeroGuard is a proprietary, lightweight antivirus for Windows 10/11 built around a multi-layered detection model. It combines SHA-256 signature matching (with a Bloom pre-filter and up to 250,000 MalwareBazaar critical hashes), advanced PE diagnostics, heuristic behavior analysis, script and shell scanning (PowerShell, Batch, VBScript, JavaScript, HTA), entropy-based packing detection, and deep inspection of NTFS Alternate Data Streams and ZIP archives — all without extracting files. The modern "Aurora" UI gives you an interactive ring gauge, a scan console (Quick / Folder / Deep), a quarantine vault with full threat breakdowns, and live activity logs. Everything runs 100% locally; no file names, hashes, or scan results ever leave your machine.
+**AeroGuard v2.1.0 - lightweight layered antivirus for Windows (latest setup release)**
 
-## Feature Bullets
+I published AeroGuard v2.1.0 (latest setup installer) on GitHub.
 
-- 🛡️ **Real-time protection** for Downloads, Desktop, Documents, Temp and Startup folders
-- 🔍 **SHA-256 signature matching** with Bloom pre-filter (250k+ MalwareBazaar hashes)
-- 🧠 **Heuristic engine** — injection APIs, credential dumping, ransomware indicators
-- 📜 **Script analysis** — PowerShell `-EncodedCommand`, AMSI bypasses, Batch/VBS/JS/HTA
-- 📦 **Deep Mode** — NTFS ADS streams + in-archive scanning (ZIP, JAR, OOXML)
-- 🗄️ **Quarantine vault** — restore or delete with full technical context
-- 🖥️ **Aurora UI** — ring gauge, scan console, live event feed
-- 🔒 **100% local processing** — your files never leave your PC
+- SHA-256 signature matching (Bloom pre-filter) + MalwareBazaar signature support
+- PE diagnostics + heuristic behavior analysis
+- PowerShell/Batch/JS/VBS/HTA script scanning
+- Deep scan: NTFS ADS + ZIP/JAR/OOXML inspection
+- Quarantine vault, activity log, Aurora UI
+
+Download (latest): https://github.com/fifkohraje/AeroGuard/releases/latest
+Legacy v1.10.7-A: https://github.com/fifkohraje/AeroGuard/releases/tag/v1.10.7-A
+Repo: https://github.com/fifkohraje/AeroGuard
+Feedback and bug reports welcome.
+
+## Long post (LinkedIn / blog)
+
+**AeroGuard v2.1.0 - a lightweight, layered antivirus for Windows 10/11**
+
+I released AeroGuard v2.1.0, a proprietary Windows antivirus focused on practical layered detection with a small footprint.
+
+**Detection layers**
+- SHA-256 signature matching with a Bloom pre-filter (local DB + MalwareBazaar signature support)
+- PE header/section/entry-point diagnostics
+- Heuristic behavior analysis (injection APIs, credential dumping markers, ransomware indicators)
+- Script/shell analysis (PowerShell, Batch, VBScript, JavaScript, HTA)
+- Deep inspection (entropy/packing signals, OLE/Office macro indicators)
+- Deep scan mode: NTFS Alternate Data Streams and in-archive inspection (ZIP/JAR/OOXML)
+
+**UI (Aurora)**
+- Interactive protection gauge
+- Quick/Folder/Deep scan console
+- Quarantine vault with restore/delete actions
+- Live activity log
+
+Download: https://github.com/fifkohraje/AeroGuard/releases/latest
+Source/repo: https://github.com/fifkohraje/AeroGuard
+
+If you test it, I would appreciate bug reports and detection feedback.
+
+## GitHub Release notes (copy/paste)
+
+### AeroGuard v2.1.0
+
+**What's included**
+- `AeroGuard Setup.exe` - AeroGuard installer (v2.1.0.0)
+
+**Verification**
+- SHA256: `2C6CAB85A4A00E01F21C4C435160D5A2D980F8F1EC614C06B086FA906CECD7B1`
+
+**Notes**
+- Previous versions remain available in Releases (legacy v1.10.7-A).
 
 ## Hashtags
 
-### Core (always use)
-`#AeroGuard #Antivirus #WindowsSecurity #CyberSecurity #MalwareProtection #InfoSec`
+Use 5-10 relevant tags per post. Mix broad + niche.
 
-### Tech audience
-`#CSharp #PowerShell #WinForms #MalwareAnalysis #ThreatDetection #PEAnalysis #SHA256 #Heuristics`
+**Core (always fit)**
+`#AeroGuard #Windows #Windows11 #Windows10 #Antivirus #CyberSecurity #InfoSec #Malware #MalwareDetection #BlueTeam`
 
-### General audience
-`#Windows11 #Privacy #SecurityTools #EndpointSecurity #RealTimeProtection #VirusScanner`
+**Technical / features**
+`#ThreatDetection #EndpointSecurity #DFIR #SOC #ThreatHunting #ReverseEngineering #PE #PowerShell #Ransomware #SecurityTools`
 
-### Platform-specific sets
+**Launch / community**
+`#OpenSourceCommunity #GitHub #Release #NewRelease #DevTools #IndieDev #MadeWithCSharp #DotNet`
 
-**X / Twitter (max 3–5 tags per post):**
-`#AeroGuard #Antivirus #WindowsSecurity #CyberSecurity #MalwareProtection`
+**Ready-made sets**
 
-**LinkedIn (3–5 professional tags):**
-`#CyberSecurity #EndpointSecurity #ThreatDetection #WindowsSecurity #InfoSec`
-
-**Discord / forums (2–4 tags):**
-`#Antivirus #Windows #SecurityTools #MalwareProtection`
-
-> Note: GitHub itself doesn't index hashtags — it uses **topics** for search. AeroGuard already has 20 topics configured (Settings → Topics), which is the maximum. Hashtags above are for Reddit/X/LinkedIn/Discord promotion.
-
-## Social Posts
-
-### Reddit (r/antivirus, r/cybersecurity, r/windows)
-
-> **I built a lightweight layered antivirus for Windows — AeroGuard (free tier available)**
->
-> After getting tired of bloated AV suites, I built AeroGuard: a single lightweight engine that combines SHA-256 signature matching (Bloom pre-filter, 250k+ MalwareBazaar hashes), PE diagnostics, script heuristics (PowerShell/JS/VBS/HTA), and deep scanning of NTFS ADS + ZIP archives without extraction.
->
-> - Real-time monitoring of Downloads, Desktop, Documents, Temp & Startup
-> - Quarantine vault with full threat breakdowns
-> - Modern UI with ring gauge + live feed
-> - 100% local — nothing leaves your machine
->
-> Repo + download: https://github.com/fifkohraje/AeroGuard
->
-> Feedback welcome!
-
-### X / Twitter
-
-> 🛡️ AeroGuard v1.10.7-A is out — a lightweight layered antivirus for Windows.
->
-> ✅ SHA-256 + Bloom filter (250k+ hashes)
-> ✅ PE + script heuristics (PowerShell, JS, HTA)
-> ✅ NTFS ADS & ZIP deep scan
-> ✅ Quarantine vault
-> ✅ 100% local
->
-> Free tier available → https://github.com/fifkohraje/AeroGuard
->
-> #AeroGuard #Antivirus #WindowsSecurity #CyberSecurity #MalwareProtection
-
-### Discord / Forum
-
-> **AeroGuard** — lightweight Windows antivirus with layered detection (signatures + heuristics + deep scan). Real-time protection for the folders malware targets first, quarantine vault, modern UI. Free tier, no cloud scanning — everything stays local. Check it out: https://github.com/fifkohraje/AeroGuard
->
-> #Antivirus #Windows #SecurityTools #MalwareProtection
-
-### LinkedIn
-
-> 🛡️ Just released AeroGuard v1.10.7-A — a lightweight layered antivirus for Windows 10/11.
->
-> Built around a multi-layer detection model: SHA-256 signature matching with a Bloom pre-filter, advanced PE diagnostics, script/shell heuristics, and deep inspection of NTFS Alternate Data Streams and ZIP archives — all 100% locally, with no file data leaving the machine.
->
-> Highlights: real-time folder protection (Downloads, Desktop, Documents, Temp, Startup), quarantine vault with full threat breakdowns, and the modern Aurora UI.
->
-> Free tier available → https://github.com/fifkohraje/AeroGuard
->
-> #CyberSecurity #EndpointSecurity #ThreatDetection #WindowsSecurity #InfoSec
-
-## Screenshot Captions
-
-1. **Overview** — "Everything at a glance: protection state, scan stats and a live event feed."
-2. **Scan** — "Three scan modes: Quick, Folder, and administrative Deep Scan."
-3. **Vault** — "Quarantine vault: every isolated file with its detection reason and actions."
-4. **Activity** — "Chronological log of everything the engine has seen and done."
-5. **Detection** — "Detection layers and engine diagnostics with a built-in self-test."
-6. **Plans** — "Free, Premium and Ultra tiers with per-device registration."
-7. **Settings** — "Real-time monitoring, startup behavior and monitored folders."
-
-## Where to Post
-
-| Platform | Community |
-|----------|-----------|
-| Reddit | r/antivirus, r/cybersecurity, r/Windows11, r/software |
-| Discord | Windows/security-focused servers |
-| Forums | MalwareTips, Wilders Security, Neowin |
-| Social | X/Twitter, LinkedIn (dev audience) |
-| Directories | AlternativeTo, Softpedia, MajorGeeks |
+- *X/Twitter (short):* `#Windows #CyberSecurity #Antivirus #InfoSec #Malware #BlueTeam`
+- *Reddit flair/title helper:* `#WindowsSecurity #MalwareDetection #DFIR #BlueTeam`
+- *LinkedIn:* `#CyberSecurity #InfoSec #WindowsSecurity #EndpointSecurity #MalwareAnalysis #ThreatDetection #BlueTeam #GitHub`
