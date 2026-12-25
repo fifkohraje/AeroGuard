@@ -1,4 +1,4 @@
-# AeroGuard Antivirus & Real-Time Protection (v1.10.7-A / v2.1.1 Setup)
+﻿# AeroGuard Antivirus & Real-Time Protection (v1.10.7-A / v2.1.1 Setup)
 
 ![Version](https://img.shields.io/badge/version-v1.10.7--A-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20|%2011-0078D6)
@@ -11,11 +11,9 @@ AeroGuard is a proprietary, lightweight, and layered antivirus solution specific
 
 It features deep scanning of NTFS ADS streams and ZIP archives without extraction, a quarantine vault, tray background execution, and Cloudflare Workers plan management.
 
-## Latest Release — AeroGuard Setup v2.1.1
+## Latest Release â€” AeroGuard Setup v2.1.1
 
 The custom AeroGuard Setup (v2.1.1) fixes the broken languages and buttons. All seven languages (English, Chinese, Hindi, Spanish, French, Ukrainian, Slovak) now render their native strings and correct glyphs. The Lite edition countdown now runs until 31.01.2027 and is blocked after that date; the Full edition remains self-contained. The embedded standalone AV registers the device (public IP report + registration) as the very first startup step.
-
-Setup binaries: [AeroGuard-SETUP-ONLY/AeroGuard Setup.exe](AeroGuard-SETUP-ONLY/AeroGuard Setup.exe)
 
 Setup screenshots: [screenshots/setup](screenshots/setup)
 
@@ -24,13 +22,13 @@ Setup screenshots: [screenshots/setup](screenshots/setup)
 | | |
 |---|---|
 | ![Overview](screenshots/01-main-ui.png) | ![Scan](screenshots/02-scan.png) |
-| **Overview** — interactive ring gauge, protection stats & live feed | **Scan console** — Quick Scan, Folder Scan & administrative Deep Scan |
+| **Overview** â€” interactive ring gauge, protection stats & live feed | **Scan console** â€” Quick Scan, Folder Scan & administrative Deep Scan |
 | ![Vault](screenshots/03-vault.png) | ![Activity](screenshots/04-activity.png) |
-| **Quarantine vault** — isolated files with restore/delete actions | **Activity log** — chronological engine events |
+| **Quarantine vault** â€” isolated files with restore/delete actions | **Activity log** â€” chronological engine events |
 | ![Detection](screenshots/05-detection.png) | ![Plans](screenshots/06-plans.png) |
-| **Advanced detection** — layers, engine diagnostics & self-test | **Plans & device** — license tiers and device registration |
+| **Advanced detection** â€” layers, engine diagnostics & self-test | **Plans & device** â€” license tiers and device registration |
 | ![Settings](screenshots/07-settings.png) | |
-| **Settings** — real-time monitoring, startup, monitored folders | |
+| **Settings** â€” real-time monitoring, startup, monitored folders | |
 
 ## Table of Contents
 
@@ -49,21 +47,21 @@ Setup screenshots: [screenshots/setup](screenshots/setup)
 
 AeroGuard operates on a multi-layered security model to ensure high detection accuracy while maintaining a minimal system footprint:
 
-- **SHA-256 Signature Matching** — Fast on-disk cryptographic hash identification utilizing a Bloom pre-filter to instantly block known malware definitions (supporting local databases and up to 250,000 MalwareBazaar critical signatures).
-- **Advanced PE Diagnostics** — Deep inspection of Portable Executable (PE) headers, entry points, sections, and structural integrity.
-- **Heuristic Behavior Analysis** — Identifies active injection APIs, credential dumping markers, ransomware indicators, and hidden window manipulations.
-- **Script & Shell Analysis** — Scans and scores PowerShell (`-EncodedCommand`, AmsiUtils, policy bypasses), Batch, VBScript, JavaScript, and HTA files.
-- **Deep Code Inspection** — Evaluates section entropy (to flag packed or encrypted obfuscated binaries) and scans for OLE/Office macro automations.
-- **Advanced Coverage (Deep Mode)** — Scans inside raw NTFS Alternate Data Streams (ADS) and evaluates contents inside compressed archives (`.zip`, `.jar`, Office Open XML) within strict performance and memory budgets.
+- **SHA-256 Signature Matching** â€” Fast on-disk cryptographic hash identification utilizing a Bloom pre-filter to instantly block known malware definitions (supporting local databases and up to 250,000 MalwareBazaar critical signatures).
+- **Advanced PE Diagnostics** â€” Deep inspection of Portable Executable (PE) headers, entry points, sections, and structural integrity.
+- **Heuristic Behavior Analysis** â€” Identifies active injection APIs, credential dumping markers, ransomware indicators, and hidden window manipulations.
+- **Script & Shell Analysis** â€” Scans and scores PowerShell (`-EncodedCommand`, AmsiUtils, policy bypasses), Batch, VBScript, JavaScript, and HTA files.
+- **Deep Code Inspection** â€” Evaluates section entropy (to flag packed or encrypted obfuscated binaries) and scans for OLE/Office macro automations.
+- **Advanced Coverage (Deep Mode)** â€” Scans inside raw NTFS Alternate Data Streams (ADS) and evaluates contents inside compressed archives (`.zip`, `.jar`, Office Open XML) within strict performance and memory budgets.
 
 ## Graphical User Interface ("Aurora")
 
 AeroGuard features a modern, fluid, hardware-accelerated user interface designed for immediate clarity and technical control:
 
-- **Interactive Ring Gauge** — Visually displays the protection engine's state, scan progression, and threat severity.
-- **Scan Console** — Easy navigation between Quick Scan (system targets, downloads, startup entries), Folder Scan, and administrative Deep Scan.
-- **Quarantine Vault** — Safely isolates flagged binaries with full technical breakdowns detailing why the file was marked, its risk score, and origin. Allows secure deletion or granular file restoration.
-- **Activity & Feed Logs** — Displays live event logs from the underlying security engine in chronological order.
+- **Interactive Ring Gauge** â€” Visually displays the protection engine's state, scan progression, and threat severity.
+- **Scan Console** â€” Easy navigation between Quick Scan (system targets, downloads, startup entries), Folder Scan, and administrative Deep Scan.
+- **Quarantine Vault** â€” Safely isolates flagged binaries with full technical breakdowns detailing why the file was marked, its risk score, and origin. Allows secure deletion or granular file restoration.
+- **Activity & Feed Logs** â€” Displays live event logs from the underlying security engine in chronological order.
 
 ## Getting Started
 
@@ -91,22 +89,22 @@ AeroGuard.bat --deep-scan
 ## Technical Blueprint
 
 ```
-┌────────────────────────────────┐
-│   AeroGuard.bat (Bootstrap)    │
-└───────────────┬────────────────┘
-                │ (Compiles/Loads)
-                ▼
-┌────────────────────────────────┐
-│   AeroGuardEngine.dll / C#     │
-└───────────────┬────────────────┘
-                │
-┌───────────────┼───────────────┐
-▼               ▼               ▼
-┌───────────────┐┌───────────────┐┌───────────────┐
-│   Signature   ││   Static PE   ││  Heuristic    │
-│   Matching    ││   Analysis    ││  Scanners    │
-│(Bloom/SHA-256)││(Entropy/APIs) ││(Macros/Shell) │
-└───────────────┘└───────────────┘└───────────────┘
+â”Śâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚   AeroGuard.bat (Bootstrap)    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                â”‚ (Compiles/Loads)
+                â–Ľ
+â”Śâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚   AeroGuardEngine.dll / C#     â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                â”‚
+â”Śâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”Ľâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â–Ľ               â–Ľ               â–Ľ
+â”Śâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Śâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Śâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚   Signature   â”‚â”‚   Static PE   â”‚â”‚  Heuristic    â”‚
+â”‚   Matching    â”‚â”‚   Analysis    â”‚â”‚  Scanners    â”‚
+â”‚(Bloom/SHA-256)â”‚â”‚(Entropy/APIs) â”‚â”‚(Macros/Shell) â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
 ```
 
 ## Security & Privacy
