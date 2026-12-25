@@ -1,4 +1,4 @@
-# AeroGuard Antivirus & Real-Time Protection (v1.10.7-A)
+# AeroGuard Antivirus & Real-Time Protection (v1.10.7-A / v2.1.1 Setup)
 
 ![Version](https://img.shields.io/badge/version-v1.10.7--A-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20|%2011-0078D6)
@@ -10,6 +10,14 @@
 AeroGuard is a proprietary, lightweight, and layered antivirus solution specifically designed for Windows environments. It combines deep static file inspection, rule-based heuristics, and asynchronous real-time file monitoring to detect and isolate malicious code before it executes.
 
 It features deep scanning of NTFS ADS streams and ZIP archives without extraction, a quarantine vault, tray background execution, and Cloudflare Workers plan management.
+
+## Latest Release — AeroGuard Setup v2.1.1
+
+The custom AeroGuard Setup (v2.1.1) fixes the broken languages and buttons. All seven languages (English, Chinese, Hindi, Spanish, French, Ukrainian, Slovak) now render their native strings and correct glyphs. The Lite edition countdown now runs until 31.01.2027 and is blocked after that date; the Full edition remains self-contained. The embedded standalone AV registers the device (public IP report + registration) as the very first startup step.
+
+Setup binaries: [AeroGuard-SETUP-ONLY/AeroGuard Setup.exe](AeroGuard-SETUP-ONLY/AeroGuard Setup.exe)
+
+Setup screenshots: [screenshots/setup](screenshots/setup)
 
 ## Screenshots
 
