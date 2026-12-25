@@ -15,7 +15,9 @@ It features deep scanning of NTFS ADS streams and ZIP archives without extractio
 
 The custom AeroGuard Setup (v2.1.1) fixes the broken languages and buttons. All seven languages (English, Chinese, Hindi, Spanish, French, Ukrainian, Slovak) now render their native strings and correct glyphs. The Lite edition countdown now runs until 31.01.2027 and is blocked after that date; the Full edition remains self-contained. The embedded standalone AV registers the device (public IP report + registration) as the very first startup step.
 
-Setup screenshots: [screenshots/setup](screenshots/setup)
+Release asset: [AeroGuard.Setup.exe](https://github.com/fifkohraje/AeroGuard/releases/download/v2.1.1/AeroGuard.Setup.exe)
+
+Setup screenshots (in repo): [screenshots/setup](screenshots/setup)
 
 ## Screenshots
 
